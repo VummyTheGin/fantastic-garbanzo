@@ -52,18 +52,20 @@ std::string matrixToHEXString( uint8_t matrica[4][4]) {
     /*
         nav gatavs vel
       https://www.techiedelight.com/convert-an-integer-to-hex-string-in-cpp/
-    
+        The class template std::basic_ostringstream implements output operations on string based streams. 
+        It effectively stores an instance of std::basic_string and performs output operations to it. 
     */
-    std::string text;
+    std::ostringstream text;
     for (int c = 0; c < 4; ++c) {
         for (int r = 0; r < 4; ++r) {
             //std::hex; std::setw(2); std::setfill('0');
-            uint8_t byteVal = matrica[r][c];
-            text.push_back(byteVal);
+            uint8_t byte = matrica[r][c];
+            text << std::hex << std::setw(2) << std::setfill('0') << (int)byte;
         }
     }
-    std::cout << "Matrica kā heksadecimālais teksts: " << text << std::endl;
-    return text;
+    std::string hexMatrica = text.str();
+    std::cout << "Matrica kā heksadecimālais teksts: " << hexMatrica << std::endl;
+    return hexMatrica;
 }
 
 int main()
@@ -89,7 +91,7 @@ int main()
         { 0xf6, 0x30, 0x98, 0x07 },
         { 0xa8, 0x8d, 0xa2, 0x34 }
     };
-
+    matrixToHEXString(matrica);
     /*
     inputToMatrix(matrica);
     std::cout << "Matrica parasta: \n";

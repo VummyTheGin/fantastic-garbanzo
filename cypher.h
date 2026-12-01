@@ -3,6 +3,7 @@
 //
 // 😃 - veretiys, veiksmei, lai kods strada 🙏🙏🙏
 // 
+
 const uint8_t referenceMATRICA[4][4]{
      { 0x02,0x03,0x01,0x01 },
      { 0x01,0x02,0x03,0x01 },
@@ -12,13 +13,10 @@ const uint8_t referenceMATRICA[4][4]{
 void g_func(uint8_t w3[4], int* ptr_round) {
     uint8_t g_temp[4] = { w3[1], w3[2], w3[3], w3[0] }; // nobidits pa kreisi  RotWord X1
 
-
-
     for (int i = 0; i < 4; i++)
     {
         g_temp[i] = sbox[g_temp[i]];// SubWord Y1
     }
-    
 
     g_temp[0] ^= RCON[*ptr_round]; //XOR ar r1
 
@@ -55,10 +53,9 @@ void keyExpansion(uint8_t key[4][4], uint8_t w[44][4]) {
     }
 }
 
-void subBytes(uint8_t matrica[4][4]){ //strada ka vaig, paldies veretiy 😃
+void subBytes(uint8_t matrica[4][4]){
 
-    for (int r = 0; r < 4; r++)
-    {
+    for (int r = 0; r < 4; r++){
         for (int c = 0; c < 4; c++) {
             matrica[r][c] = sbox[matrica[r][c]];
         }
@@ -72,11 +69,10 @@ void shiftRows(uint8_t matrica[4][4]) {
     std::memcpy(tempMatrica, matrica, 16);
 
     for (int r = 1; r < 4;r++){
-    for (int c = 0; c < 4; c++)
-        {
+        for (int c = 0; c < 4; c++){
         matrica[r][c] = tempMatrica[r][(c+r)%4];
+        }
     }
- }
 
 
 }
@@ -94,8 +90,6 @@ void mixColumns(uint8_t matrica[4][4]) {
                 galoisFieldReizinasana(referenceMATRICA[r][1], matrica[1][c]) ^ // b1 = (b1 * 2) XOR (b2*3) XOR (b3*1) XOR (b4*1)
                 galoisFieldReizinasana(referenceMATRICA[r][2], matrica[2][c]) ^ //
                 galoisFieldReizinasana(referenceMATRICA[r][3], matrica[3][c]);  //
-
-
         }
     }
     std::memcpy(matrica, rezultats, 16);
