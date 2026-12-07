@@ -1,2 +1,3 @@
 pabeigt matrixToHexString() 😃
-uztaisit labaku ievadi 
+
+uztaisit labaku ievadi 😃
