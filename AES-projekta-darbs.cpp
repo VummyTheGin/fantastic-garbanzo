@@ -84,11 +84,11 @@ int main()
 {
     uint8_t w[44][4] = {}; // inicalizet visus baitus
     int izvele = 0;
-    std::cout << "#################################################" << std::endl;
-    std::cout << "##################### AES - 128 #################" << std::endl;
-    std::cout << "#################################################" << std::endl;
-    std::cout << "#1  - šifrēšana# 2 - atšifrēšana# 3 - debug(abi)#" << std::endl;
-    std::cout << "#################################################" << std::endl;
+    std::cout << "###################################################" << std::endl;
+    std::cout << "#################### AES - 128 ####################" << std::endl;
+    std::cout << "###################################################" << std::endl;
+    std::cout << "##### 1  - šifrēšana ######## 2 - atšifrēšana #####" << std::endl;
+    std::cout << "###################################################" << std::endl;
     std::cout << "Izvele: "; std::cin >> izvele;
 
     uint8_t masterKey[4][4] = { // Key = 2b 7e 15 16 28 ae d2 a6 ab f7 15 88 09 cf 4f 3c
@@ -107,18 +107,21 @@ int main()
    // printState(matrica); 
    
     std::cin.ignore(); // bez sita neatstrādāja inputs
-    inputToMatrix(matrica);
+    
 
-    std::cout << "Matrica parasta: \n";
-    printState(matrica);
+    //std::cout << "Matrica parasta: \n";
+    //printState(matrica);
     keyExpansion(masterKey, w);
-    addRoundKey(matrica, w, 0);
+
 
     do{
     switch(izvele)
     {
+
     case 1: {// šifrēšana
-    
+
+        inputToMatrix(matrica);
+        addRoundKey(matrica, w, 0);
         for (int round = 1; round <= 9; round++) {
             subBytes(matrica);
             shiftRows(matrica);
@@ -130,13 +133,14 @@ int main()
         shiftRows(matrica);
         addRoundKey(matrica, w, 10);
         std::cout << '\n';
-        std::cout << "Matrica šifrēta: \n";
-        printState(matrica); std::cout << "\n";
         matrixToHEXString(matrica);
-        std::cin >> izvele;
         break;
-    }
+        }
+
+
     case 2: {//atšifrēšana
+
+    std::cout << std::endl << "Ievadat šifrētu tektu simbolu 32 garumā\n";
     std::string hexstring;
     std::cin >> hexstring;
             hexToMatrix(matrica,hexstring);
@@ -150,35 +154,21 @@ int main()
                 invShiftRows(matrica); 
                 invSubBytes(matrica); 
                 addRoundKey(matrica, w, 0);
-                std::cout << "Matrica atsifreta: \n";
-                printState(matrica); std::cout << "\n";
+                std::cout << "\n";
                 matrixToString(matrica);
-                std::cin >> izvele;
         break;
-    }
-    case 3:{ // debug
-    
-        for (int round = 1; round <= 9; round++) {
-            subBytes(matrica);
-            shiftRows(matrica);
-            mixColumns(matrica);
-         addRoundKey(matrica, w, round);  // 1-9 raunds
         }
 
-        subBytes(matrica);                   // pedeja raunda nav mixColumns
-        shiftRows(matrica);
-        addRoundKey(matrica, w, 10);
-        std::cout << '\n';
-        std::cout << "Matrica šifrēta: \n";
-        printState(matrica);
-        izvele = 2;
-        break;
-    }
+
     default:{
-        std::cout << "nothing" << std::endl;
-        break;
+        std::cout << "ievadat skaitli no 1 līdz 2!" << std::endl;
+        izvele = 10000;
+        break; 
+        }
     }
-    }
+
+        std::cout << "#1  - šifrēšana# 2 - atšifrēšana# 10000 - izeja";
+        std::cin >> izvele;
     }while (izvele != 10000);
 	 return 0;
 }
